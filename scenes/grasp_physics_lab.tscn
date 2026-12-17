@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bu15s2hemrk0e"]
+
+[ext_resource type="Script" uid="uid://dcljbt6omm6" path="res://scripts/bottle_physics.gd" id="1_1drit"]
+[ext_resource type="Script" uid="uid://p4kyx4ohta1" path="res://scripts/finger_left.gd" id="1_r58sr"]
+[ext_resource type="Script" uid="uid://bd83yjeq054fw" path="res://scripts/gripper_controller.gd" id="3_odoko"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1drit"]
+albedo_color = Color(0.8627451, 0.078431375, 0.23529412, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_11qct"]
+material = SubResource("StandardMaterial3D_1drit")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.22
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ous21"]
+height = 0.22
+radius = 0.035
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ous21"]
+size = Vector3(2, 0.1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ous21"]
+size = Vector3(2, 0.1, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r58sr"]
+albedo_color = Color(1, 0.64705884, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11qct"]
+size = Vector3(0.03, 0.12, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11qct"]
+size = Vector3(0.03, 0.12, 0.04)
+
+[node name="GraspPhysicsLab" type="Node3D" unique_id=19251036]
+
+[node name="Bottle" type="RigidBody3D" parent="." unique_id=317900564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mass = 0.05
+gravity_scale = 0.0
+script = ExtResource("1_1drit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bottle" unique_id=129143913]
+mesh = SubResource("CylinderMesh_11qct")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bottle" unique_id=541696502]
+shape = SubResource("CylinderShape3D_ous21")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1714020297]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1634696212]
+shape = SubResource("BoxShape3D_ous21")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=2105752373]
+mesh = SubResource("BoxMesh_ous21")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1684350874]
+transform = Transform3D(1, 0, 0, 0, 0.96592575, 0.258819, 0, -0.258819, 0.96592575, 0, 0.35, 0.4)
+current = true
+
+[node name="FingerLeft" type="RigidBody3D" parent="." unique_id=1198368227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.25, 0)
+mass = 0.02
+gravity_scale = 0.0
+can_sleep = false
+contact_monitor = true
+max_contacts_reported = 4
+angular_damp_mode = 1
+script = ExtResource("1_r58sr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FingerLeft" unique_id=1426047615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+material_override = SubResource("StandardMaterial3D_r58sr")
+mesh = SubResource("BoxMesh_11qct")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FingerLeft" unique_id=1699637492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+shape = SubResource("BoxShape3D_11qct")
+
+[node name="FingerRight" type="RigidBody3D" parent="." unique_id=1689093805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.25, 0)
+mass = 0.02
+gravity_scale = 0.0
+can_sleep = false
+contact_monitor = true
+max_contacts_reported = 4
+angular_damp_mode = 1
+script = ExtResource("1_r58sr")
+closing_direction = -1.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FingerRight" unique_id=1271785830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+material_override = SubResource("StandardMaterial3D_r58sr")
+mesh = SubResource("BoxMesh_11qct")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FingerRight" unique_id=1973263794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+shape = SubResource("BoxShape3D_11qct")
+
+[node name="FingerLeftSupport" type="StaticBody3D" parent="." unique_id=1522416024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.25, 0)
+
+[node name="FingerRightSupport" type="StaticBody3D" parent="." unique_id=1821683829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.25, 0)
+
+[node name="FingerLeftHinge" type="HingeJoint3D" parent="." unique_id=2067635650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.25, 0)
+node_a = NodePath("../FingerLeftSupport")
+node_b = NodePath("../FingerLeft")
+angular_limit/enable = true
+angular_limit/upper = 0.7853982
+angular_limit/lower = -0.7853982
+angular_limit/bias = 0.01
+
+[node name="FingerRightHinge" type="HingeJoint3D" parent="." unique_id=169869463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.25, 0)
+node_a = NodePath("../FingerRightSupport")
+node_b = NodePath("../FingerRight")
+angular_limit/enable = true
+angular_limit/upper = 0.7853982
+angular_limit/lower = -0.7853982
+angular_limit/bias = 0.01
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1229686831]
+transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, 0, 0, 0)
+
+[node name="GripperController" type="Node" parent="." unique_id=1738046765]
+script = ExtResource("3_odoko")
